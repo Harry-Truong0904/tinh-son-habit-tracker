@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efe7d5">
+  <meta name="description" content="Tĩnh Sơn, nhật ký thói quen và tu vi lưu trên thiết bị.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <title>Tĩnh Sơn · Sổ tu luyện</title>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 18 8 7l5 8 3-5 6 8H2Zm5-9 2 2 2-1m1 8h10"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="1.7"/><path d="M7.8 3.5v4m8.4-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2m4 0h2"/></symbol>
+  <symbol id="i-training" viewBox="0 0 24 24"><path d="M12 2.8c.6 4.8 3 7.3 7.4 8.9-4.4 1.6-6.8 4.2-7.4 8.9-.8-4.7-3.1-7.3-7.4-8.9 4.3-1.6 6.6-4.1 7.4-8.9Zm6 2.2v4m-2-2h4M5 16v4m-2-2h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.3 12 4 4.3 9.4-9.4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 18C1 10 8 5 19 4c0 11-5 17-13 14Zm-2 3L15 9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h13a2 2 0 0 1 2 2v13H6a2 2 0 0 1-2-2V4Zm0 12h15m-9-8h5m-5 3h4"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="m7 10 4-2 3 2 2 3h3m-7-5-1 6-4 6m4-6 4 2 1 5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12Zm-3.5 12c0 1.5.8 2.4 2 2.8"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6m-3 0v3a7 7 0 0 1 7 7c0 3-2 5-7 5s-7-2-7-5a7 7 0 0 1 7-7Zm0 0c-2 0-3 3-3 6s1 6 3 6 3-3 3-6-1-6-3-6Zm-3 13h6m-3 0v3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4v-4Zm10-10 4 4"/></symbol>
+</svg>
+<div class="app" id="app" data-view="home" data-tier="0">
+  <main class="scroll" id="scroll">
+    <div class="stage" id="scene" role="group" aria-label="Hiên đá ven hồ">
+      <canvas class="terrace-canvas" aria-hidden="true"></canvas>
+      <div class="terrace-paper" aria-hidden="true"></div>
+      <div class="landscape" aria-hidden="true"></div><div class="night-wash" aria-hidden="true"></div><div class="lamp-core" aria-hidden="true"></div>
+      <div class="mist mist-left" aria-hidden="true"></div><div class="mist mist-right" aria-hidden="true"></div>
+      <div class="reflection" aria-hidden="true"></div><div class="lamp-glow" aria-hidden="true"></div>
+      <div class="keeper-shadow" aria-hidden="true"></div><div class="realm-aura" aria-hidden="true"></div><div class="keeper" aria-hidden="true"></div>
+      <div class="cultivation-ring" aria-hidden="true"></div>
+      <canvas id="realm-effects" aria-hidden="true"></canvas>
+      <div class="scene-vignette" aria-hidden="true"></div><div class="scene-flash" aria-hidden="true"></div>
+      <header class="scene-heading"><div><p class="kicker">TĨNH SƠN</p><h1 id="scene-title">Động phủ</h1><p id="scene-realm"></p><p id="scene-life" hidden></p></div><time id="scene-date" class="scene-date"></time></header>
+      <button type="button" class="scene-hotspot" data-open-hall="garden"><span>Dược Viên</span></button>
+      <button type="button" class="scene-hotspot" data-act="view" data-id="training"><span>Tụ Linh Trận</span></button>
+      <button type="button" class="scene-hotspot" data-open-hall="alchemy"><span>Đan Các</span></button>
+      <button type="button" class="scene-meter" id="xp-target" data-act="scene-progress" aria-label="Mở Tu luyện"><span class="meter-copy"><span>Tu vi sổ</span><strong id="scene-xp">0</strong></span><span class="bar" aria-hidden="true"><i id="scene-bar"></i></span></button>
+    </div>
+    <section id="home" class="view" aria-labelledby="today-title">
+      <article class="ledger book">
+        <header class="ledger-head"><div><p class="kicker">SỔ CÔNG PHU</p><h2 id="today-title">Việc hôm nay</h2></div><output class="count" id="today-count" aria-label="Số việc đã làm hôm nay">0<span>/0</span></output></header>
+        <div class="audit-day"><p id="day-paths"></p><p id="day-audit"></p></div>
+        <ul class="habit-list" id="habit-list"></ul>
+        <div class="empty" id="home-empty"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><h3>Trang sổ còn trống</h3><p>Gieo một thói quen nhỏ cho ngày đầu ở Tĩnh Sơn.</p><p id="onboarding-start-copy" class="onboarding-start-copy" hidden>Chuỗi Tụ Linh cần cả Tu Pháp và Luyện Thể. Động Phủ ghi việc hôm nay; Tu Luyện xem tiến độ.</p>
+          <div id="template-picks" class="template-picks" hidden><span>Chọn nhanh một việc:</span><button type="button" data-act="template" data-title="Đọc sách 20 phút" data-branch="phap">Đọc sách 20 phút</button><button type="button" data-act="template" data-title="Đi bộ 15 phút" data-branch="the">Đi bộ 15 phút</button><button type="button" data-act="template" data-title="Uống đủ nước" data-branch="the">Uống đủ nước</button></div>
+          <button type="button" id="onboarding-skip-start" class="onboarding-skip" data-act="onboarding-skip" hidden>Bỏ qua hướng dẫn</button>
+        </div>
+        <button type="button" class="add-habit" id="add-habit" data-act="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Thêm thói quen</button>
+        <div id="onboarding-guide" class="onboarding-guide" hidden><p>Bước tiếp theo: chạm <strong>Hoàn thành</strong> khi bạn làm xong việc hôm nay. Sổ sẽ hiện Tu vi thực nhận.</p><button type="button" class="onboarding-skip" data-act="onboarding-skip">Bỏ qua hướng dẫn</button></div>
+        <details id="other-habits" class="other-habits" hidden><summary>Sửa thói quen ngày khác</summary><ul class="habit-list" id="other-list"></ul></details>
+      </article>
+      <div class="home-hall"><button class="archive-button" type="button" data-open-hall="garden">Dược Viên</button>
+        <button class="archive-button journey-link" type="button" data-journey-open="routes">Kiếm Lệnh</button>
+        <button class="archive-button" type="button" data-journey-open="profile">Nhân vật</button>
+        <button class="archive-button" type="button" data-act="view" data-id="calendar">Lịch &amp; Thư Khố</button>
+        <button class="archive-button" type="button" id="quick-sound" aria-pressed="false" aria-label="Chế độ âm thanh: tắt. Chạm để đổi.">Âm thanh tắt</button></div>
+      <div class="home-foot" aria-hidden="true"><span></span><svg class="icon"><use href="#i-lantern"/></svg><span></span></div>
+    </section>
+    <section id="calendar" class="view calendar-view" aria-labelledby="calendar-title" hidden>
+      <header class="plain-heading calendar-heading">
+        <div><p class="kicker">SỔ CÔNG PHU</p><h1 id="calendar-title">Lịch</h1></div>
+        <button type="button" id="open-archive" class="archive-button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Thư Khố</button>
+      </header>
+      <article class="book calendar-book">
+        <div class="month-head"><button type="button" class="icon-button" data-act="prev" aria-label="Tháng trước"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><h2 id="month-title"></h2><button type="button" class="icon-button" data-act="next" aria-label="Tháng sau"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+        <div class="calendar-grid" id="calendar-grid" aria-label="Các ngày trong tháng"></div>
+        <div class="calendar-key"><span><b class="key-done"></b>Đã ghi nhận</span><span><b class="key-planned"></b>Có lịch</span></div>
+      </article>
+      <article class="book history"><h2 id="history-title" tabindex="-1"></h2><p class="fine" id="history-summary"></p><ul class="habit-list" id="history-list"></ul></article>
+      <article class="book rhythm-book" aria-labelledby="rhythm-title">
+        <header class="rhythm-head"><h2 id="rhythm-title">Nhịp tu luyện</h2><span id="rhythm-streak" class="rhythm-streak"></span></header>
+        <p class="fine" id="week-summary"></p>
+        <div id="week-track" class="week-track" aria-label="Tổng kết tuần này"></div>
+        <details id="four-weeks">
+          <summary>Bốn tuần gần đây</summary>
+          <label class="rhythm-filter">Nhánh <select id="rhythm-branch"></select></label>
+          <p class="fine" id="four-summary"></p>
+          <div id="four-track" class="four-track" aria-label="Tổng kết theo ngày trong bốn tuần"></div>
+        </details>
+      </article>
+      <article class="book rhythm-book" aria-labelledby="vow-title">
+        <h2 id="vow-title">Lời Nguyện Tuần</h2>
+        <p class="fine" id="vow-progress" tabindex="-1"></p>
+        <form id="vow-form" class="rhythm-form">
+          <div class="rhythm-fields"><label>Nhánh <select name="branch" id="vow-branch"></select></label>
+          <label>Số ngày <select name="target"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label></div>
+          <button class="archive-button" type="submit">Lập nguyện</button>
+        </form>
+        <progress id="vow-meter" aria-label="Tiến độ lời nguyện tuần" hidden></progress>
+      </article>
+      <details id="dao-year" class="book rhythm-book">
+        <summary><strong>Đạo Đồ</strong><span>365 ngày</span></summary>
+        <div class="rhythm-head year-head"><p class="fine" id="year-summary"></p><label class="year-pick">Xem ngày <input id="year-date" type="date"></label></div>
+        <div id="year-scroll" class="year-scroll"><div id="year-map" class="year-map" aria-label="Đạo Đồ 365 ngày"></div></div>
+        <p class="year-legend fine" aria-label="Màu đậm hơn biểu thị nhiều lượt check-in hơn"><span>0</span><i aria-hidden="true"></i><i data-level="1" aria-hidden="true"></i><i data-level="2" aria-hidden="true"></i><i data-level="3" aria-hidden="true"></i><i data-level="4" aria-hidden="true"></i><span>4+ lượt</span></p>
+        <p id="year-detail" class="fine" role="status"></p>
+        <button id="year-history" class="archive-button" type="button">Xem trong Lịch</button>
+      </details>
+    </section>
+    <section id="training" class="view" aria-labelledby="training-title" hidden>
+      <article class="book cultivation-book" aria-labelledby="training-title">
+        <header class="ledger-head">
+          <div><p class="kicker">CẢNH GIỚI</p><h2 id="training-title">Luyện Khí · Tầng 1</h2></div><svg class="icon training-mark" aria-hidden="true"><use href="#i-training"/></svg>
+        </header>
+        <div class="realm-line"><strong id="cultivation-qi"></strong><span id="cultivation-goal"></span></div>
+        <progress id="cultivation-meter" aria-label="Tu vi cần để Độ Kiếp" max="100" value="0"></progress>
+        <p id="cultivation-debt" class="fine" hidden></p>
+        <div class="trial-line"><button type="button" id="cultivation-trial" class="archive-button">Đột phá</button><span id="cultivation-chance"></span></div>
+        <p id="cultivation-condition" class="fine"></p>
+        <p id="cultivation-result" class="fine" role="status"></p>
+      </article>
+      <article class="book rhythm-book" aria-labelledby="branches-title">
+        <header class="rhythm-head"><h2 id="branches-title">Tam Tu</h2><span class="fine"><strong id="cultivation-stones">0</strong> Linh Thạch</span></header>
+        <ul id="cultivation-branches" class="cultivation-branches"></ul>
+      </article>
+      <div class="training-hall" aria-label="Nơi tu hành">
+        <button type="button" data-open-hall="sect">Tông môn</button>
+        <button type="button" data-open-hall="quiet">Tịnh Tâm <small id="quiet-link-note"></small></button>
+        <button type="button" data-open-hall="alchemy">Đan Các</button>
+        <button type="button" data-open-hall="relics">Tàng Bảo Các</button>
+      </div>
+      <article class="book rhythm-book" aria-labelledby="session-title">
+        <header class="rhythm-head"><h2 id="session-title" tabindex="-1">Tĩnh thất</h2><span class="fine">Tà Tâm <strong id="cultivation-heart">0</strong>%</span></header>
+        <div class="rhythm-fields session-fields" id="session-settings">
+          <label for="session-kind">Phiên tu luyện<select id="session-kind"></select></label>
+          <label for="session-duration">Thời lượng<select id="session-duration"></select></label>
+        </div>
+        <div class="session-line"><span id="session-clock" role="timer">25:00</span><button type="button" class="archive-button" id="session-start">Bắt đầu</button><button type="button" class="archive-button" id="session-stop" hidden>Dừng phiên</button></div>
+        <p class="fine" id="session-guide"></p>
+        <p class="fine" id="session-notice" role="status"></p>
+        <div id="focus-stock" class="journey-actions" aria-label="Đan Pomodoro"></div>
+        <button class="archive-button" type="button" id="focus-merge">Ghép 2 Tiểu Đan → 1 Trung Đan</button>
+      </article>
+      <article class="book training-book">
+        <header class="ledger-head"><div><p class="kicker">SỔ CÔNG PHU</p><h2>Công phu tích lũy</h2></div><svg class="icon training-mark" aria-hidden="true"><use href="#i-training"/></svg></header>
+        <div class="training-progress"><div><strong id="training-xp">0</strong><span> tu vi sổ</span></div><p id="training-next" class="fine"></p></div>
+        <p class="training-stones"><strong id="training-stones">0</strong> Linh Thạch từ check-in</p>
+        <ol class="milestones" id="milestones"></ol>
+      </article>
+      <article class="book rhythm-book" aria-labelledby="reminder-title">
+        <header class="rhythm-head"><h2 id="reminder-title">Đạo Tâm</h2><button class="archive-button" id="reminder-edit" type="button" aria-expanded="false" aria-controls="reminder-form">Sửa lời nhắc</button></header>
+        <p id="reminder-text" class="reminder-text"></p>
+        <form id="reminder-form" class="rhythm-form" hidden>
+          <label for="reminder-input">Lời tự nhắc</label>
+          <textarea id="reminder-input" maxlength="140" rows="3"></textarea>
+          <div class="reminder-actions"><button type="submit" class="archive-button">Lưu lời nhắc</button><button type="button" id="reminder-cancel" class="archive-button">Hủy</button></div>
+        </form>
+      </article>
+    </section>
+    <section id="treasure" class="view calendar-view" hidden aria-labelledby="treasure-title">
+      <header class="plain-heading"><p class="kicker">TĨNH SƠN</p><h1 id="treasure-title">Tàng Bảo Các</h1></header>
+      <article class="book rhythm-book">
+        <div class="rhythm-head"><h2>Linh Thú</h2><strong id="beast-tier"></strong></div>
+        <div id="beast-stages" class="beast-stages">
+          <figure data-threshold="3"><button type="button" class="collection-card" data-collection-item="khai" aria-haspopup="dialog"><img src="art/items/khai.png" alt="" width="180" height="150"><strong>Khai Linh</strong><small>3 ngày</small></button></figure>
+          <figure data-threshold="7"><button type="button" class="collection-card" data-collection-item="anh" aria-haspopup="dialog"><img src="art/items/anh.png" alt="" width="180" height="150"><strong>Linh Ảnh</strong><small>7 ngày</small></button></figure>
+          <figure data-threshold="30"><button type="button" class="collection-card" data-collection-item="ho" aria-haspopup="dialog"><img src="art/items/ho.png" alt="" width="180" height="150"><strong>Hộ Sơn</strong><small>30 ngày</small></button></figure>
+        </div>
+      </article>
+      <article class="book rhythm-book">
+        <div class="rhythm-head"><h2>Pháp Bảo</h2><span id="treasure-loadout" class="fine"></span></div>
+        <div class="treasure-art">
+          <button type="button" class="collection-card" data-collection-item="sword" aria-haspopup="dialog"><img src="art/items/sword.png" alt="" width="180" height="150"><strong>Thanh Phong Kiếm</strong></button>
+          <button type="button" class="collection-card" data-collection-item="seal" aria-haspopup="dialog"><img src="art/items/seal.png" alt="" width="180" height="150"><strong>Bát Quái Ấn</strong></button>
+          <button type="button" class="collection-card" data-collection-item="talisman" aria-haspopup="dialog"><img src="art/items/talisman.png" alt="" width="180" height="150"><strong>Cửu Tiêu Phù</strong></button>
+          <button type="button" class="collection-card" data-collection-item="cauldron" aria-haspopup="dialog"><img src="art/items/cauldron.png" alt="" width="180" height="150"><strong>Càn Khôn Đỉnh</strong></button>
+        </div>
+        <button class="archive-button" type="button" data-open-hall="relics">Trang bị và tinh luyện</button>
+        <button class="archive-button" type="button" data-open-hall="alchemy">Đan Các</button>
+      </article>
+    </section>
+  </main>
+  <dialog id="trial-confirm" class="editor" aria-labelledby="trial-title">
+    <div class="editor-head"><h2 id="trial-title">Xác nhận Độ Kiếp</h2></div>
+    <p class="fine" id="trial-risk"></p>
+    <div class="archive-actions"><button type="button" class="archive-button" id="trial-cancel">Để sau</button><button type="button" class="save-habit" id="trial-confirmed">Xác nhận Độ Kiếp</button></div>
+  </dialog>
+  <nav class="bottom-nav" aria-label="Màn hình chính">
+    <button type="button" data-act="view" data-id="home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Động phủ</span></button>
+    <button type="button" data-act="view" data-id="training"><svg class="icon" aria-hidden="true"><use href="#i-training"/></svg><span>Tu luyện</span></button>
+    <button type="button" data-act="view" data-id="treasure"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Tàng Bảo Các</span></button>
+  </nav>
+  <div class="toast" id="toast" hidden><span id="toast-text" role="status"></span><button class="undo" type="button" data-act="undo">Hoàn tác</button></div>
+  <p class="save-warning" id="save-warning" role="status" hidden><span id="save-warning-text"></span> <button type="button" class="warning-action" id="save-export">Xuất bản sao</button> <button type="button" class="warning-action" id="save-open-archive">Mở Thư Khố</button></p>
+  <p class="save-warning clock-warning" id="clock-warning" role="status" hidden><span id="clock-warning-text"></span> <button type="button" class="warning-action" id="clock-open">Xem lựa chọn ngày</button></p>
+</div>
+<dialog id="collection-dialog" class="editor collection-dialog" aria-labelledby="collection-title">
+  <div class="editor-head"><h2 id="collection-title"></h2><button id="collection-close" class="icon-button" type="button" aria-label="Đóng chi tiết"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="collection-frame" class="collection-frame"><img id="collection-still" alt=""><div class="terrace-paper" aria-hidden="true"></div></div>
+  <p id="collection-description" class="fine"></p>
+</dialog>
+<dialog id="editor" class="editor" aria-labelledby="editor-title">
+  <form id="habit-form">
+    <div class="editor-head"><h2 id="editor-title">Thêm thói quen</h2><button class="icon-button" type="button" data-act="close" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <label class="field" for="habit-name">Tên thói quen</label><input id="habit-name" name="title" type="text" maxlength="80" required autocomplete="off" placeholder="Ví dụ: Đọc 10 trang">
+    <label for="habit-branch">Nhánh tu luyện<select id="habit-branch"></select></label>
+    <details id="habit-options" class="advanced-options"><summary>Tùy chọn nâng cao</summary>
+      <div class="rhythm-fields editor-fields">
+        <label for="habit-grade">Phẩm giai<select id="habit-grade"></select></label>
+        <label for="habit-stones">Linh Thạch thưởng<input id="habit-stones" type="number" min="5" max="5000" required inputmode="numeric" value="35"></label>
+      </div>
+      <label class="field" for="habit-demon">Tên Ma Công (tùy chọn)</label><input id="habit-demon" type="text" maxlength="65" autocomplete="off">
+    </details>
+    <fieldset><legend>Lịch thực hiện</legend><label class="choice"><input type="radio" name="schedule" value="daily" checked> Hằng ngày</label><label class="choice"><input type="radio" name="schedule" value="custom"> Chọn thứ</label><div id="week-options" class="week-options" hidden></div></fieldset>
+    <p id="schedule-help" class="fine" hidden></p>
+    <p id="editor-error" class="fine error" role="status"></p>
+    <button class="save-habit" type="submit">Lưu thói quen</button>
+    <button class="retire-button" id="habit-retire" type="button" data-act="retire" hidden>Ngừng theo dõi từ ngày mai</button>
+  </form>
+</dialog>
+<dialog id="archive" class="editor" aria-labelledby="archive-title">
+  <div class="archive-content">
+    <div class="editor-head"><h2 id="archive-title">Thư Khố</h2><button class="icon-button" id="archive-close" type="button" aria-label="Đóng Thư Khố"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="archive-actions">
+      <button type="button" id="archive-export" class="archive-button">Xuất bản sao JSON</button>
+      <button type="button" id="archive-restore" class="archive-button" hidden>Khôi phục bản dự phòng</button>
+      <button type="button" id="archive-source" class="archive-button" hidden>Tải tệp nguồn đã nhập</button>
+    </div>
+    <label class="field" for="archive-file">Nhập bản sao JSON</label>
+    <input id="archive-file" type="file" accept=".json,application/json">
+    <p class="fine">Hỗ trợ Tĩnh Sơn và Ngộ Đạo pb05.6. Bạn có thể xem trước khi thay sổ hiện tại.</p>
+    <section id="archive-preview" class="archive-preview" aria-labelledby="archive-preview-title" aria-live="polite" hidden>
+      <h3 id="archive-preview-title"></h3>
+      <dl>
+        <div><dt>Thói quen</dt><dd id="archive-habits"></dd></div>
+        <div><dt>Check-in có ngày</dt><dd id="archive-checkins"></dd></div>
+        <div><dt>Tu vi sổ</dt><dd id="archive-xp"></dd></div>
+      </dl>
+      <p class="fine" id="archive-summary"></p>
+      <p class="fine">Thư Khố giữ sổ hiện tại làm bản dự phòng trước khi thay.</p>
+      <button type="button" id="archive-confirm" class="save-habit">Xác nhận thay dữ liệu</button>
+    </section>
+    <p id="archive-status" class="fine" role="status"></p>
+  </div>
+</dialog>
+<dialog id="clock-dialog" class="editor" aria-labelledby="clock-title">
+  <div class="archive-content">
+    <h2 id="clock-title">Ngày thiết bị thay đổi</h2>
+    <p id="clock-copy" class="fine"></p>
+    <div class="clock-actions"><button type="button" class="archive-button" id="clock-keep">Tiếp tục theo ngày sổ đã lưu</button><button type="button" class="save-habit" id="clock-advance" hidden>Xác nhận chuyển ngày</button></div>
+  </div>
+</dialog>
+<dialog id="hall-dialog" class="editor hall-dialog" aria-labelledby="hall-title">
+  <div id="hall-scroll">
+    <header class="hall-heading">
+      <div><h2 id="hall-title"></h2><p class="fine" id="hall-subtitle"></p></div>
+      <button type="button" class="icon-button" id="hall-close" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <nav id="hall-tabs" class="hall-tabs" aria-label="Nơi tu hành">
+      <button type="button" data-hall-view="sect">Tông môn</button>
+      <button type="button" data-hall-view="quiet">Tịnh Tâm</button>
+      <button type="button" data-hall-view="garden">Dược Viên</button>
+      <button type="button" data-hall-view="alchemy">Đan Các</button>
+      <button type="button" data-hall-view="relics">Pháp Bảo</button>
+    </nav>
+    <dl id="hall-wallet" class="hall-wallet" aria-label="Túi tài nguyên"></dl>
+    <p id="hall-debt" class="fine" hidden></p>
+    <p id="hall-status" class="fine" role="status"></p>
+    <div id="hall-panel"></div>
+  </div>
+</dialog>
+<dialog id="journey-dialog" class="editor journey-dialog" aria-labelledby="journey-title">
+  <div id="journey-scroll">
+    <header class="journey-heading">
+      <div><p id="journey-power"></p><h2 id="journey-title">Kiếm Lệnh</h2></div>
+      <button class="icon-button" type="button" id="journey-close" aria-label="Đóng Kiếm Lệnh"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <nav class="journey-tabs" aria-label="Kiếm Lệnh">
+      <button type="button" data-journey-view="routes">Bản đồ</button>
+      <button type="button" data-journey-view="profile">Nhân vật</button>
+      <button type="button" data-journey-view="battle" id="journey-resume-nav" hidden>Trận đang mở</button>
+    </nav>
+    <p id="journey-status" role="status"></p>
+    <section id="journey-board" aria-label="Các tuyến thám hiểm"></section>
+    <section id="journey-profile" aria-label="Nhân vật và âm thanh" hidden>
+      <div id="portrait-choices" class="portrait-choices"></div>
+      <div id="journey-poses" class="journey-actions" aria-label="Dáng nhân vật">
+        <button class="archive-button" type="button" data-pose="sit">Ngồi thiền</button>
+        <button class="archive-button" type="button" data-pose="stand">Đứng</button>
+      </div>
+      <p id="journey-form"></p>
+      <label class="journey-sound"><input type="checkbox" id="journey-sound"> Bật âm thanh trận đấu và Độ Kiếp</label>
+    </section>
+    <section id="journey-battle" aria-labelledby="battle-name" hidden>
+      <div class="battle-heading"><p id="battle-location"></p><h3 id="battle-name" tabindex="-1"></h3></div>
+      <div id="battle-stage" class="battle-stage">
+        <div class="terrace-paper" aria-hidden="true"></div><canvas id="battle-fallback" aria-hidden="true"></canvas>
+        <div class="battle-aura" aria-hidden="true"></div>
+        <img alt="" id="battle-hero" class="battle-hero">
+        <img alt="" id="battle-foe" class="battle-foe">
+        <canvas id="battle-effects" aria-hidden="true"></canvas>
+      </div>
+      <div class="battle-vitals">
+        <div><strong id="battle-player-name"></strong><progress id="battle-health" aria-label="Sinh Lực nhân vật"></progress><small id="battle-health-number"></small></div>
+        <div><strong id="battle-enemy-name"></strong><progress id="battle-enemy-health" aria-label="Sinh Lực đối thủ"></progress><small id="battle-enemy-number"></small></div>
+      </div>
+      <p id="battle-tell"></p><p id="battle-guide"></p>
+      <p id="battle-log" role="status"></p>
+      <div id="battle-loot"></div>
+      <div id="battle-controls"></div>
+    </section>
+  </div>
+</dialog>
+<dialog id="journey-confirm" class="editor journey-confirm" aria-labelledby="rebirth-title">
+  <div class="archive-content">
+    <h2 id="rebirth-title">Thiên Đạo Luân Hồi</h2>
+    <p>Trở về Luyện Khí và bắt đầu lại tiến độ Tam Tu. Nhật ký và Pháp Bảo theo bạn sang kiếp mới. Mỗi kiếp tăng vĩnh viễn 25% tốc độ tu luyện cơ bản.</p>
+    <div class="journey-actions"><button type="button" class="archive-button" id="rebirth-cancel">Quay lại</button><button type="button" class="archive-button" id="rebirth-submit">Xác nhận chuyển thế</button></div>
+  </div>
+</dialog>
+<script src="archive.js"></script>
+<script src="rhythm.js"></script>
+<script src="cultivation.js"></script>
+<script src="sanctuary.js"></script>
+<script src="sanctuary-ui.js"></script>
+<script src="journey.js"></script>
+<script src="journey-effects.js"></script>
+<script src="journey-ui.js"></script>
+<script src="app.js"></script>
+<script src="scene3d/terrace.bundle.js"></script>
+</body>
+</html>

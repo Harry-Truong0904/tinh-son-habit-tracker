@@ -1,0 +1,12 @@
+# Local / temporary files
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+scratch/
+node_modules/
+
+# Generated standalone builds (rebuild via node habit-tracker/scene3d/build.cjs)
+/Tinh-Son.html
+/Tinh-Son-no-webgl.html
+
