@@ -119,19 +119,38 @@ function main() {
 
   for (const src of scriptFiles) {
     const isBundle = src.endsWith('terrace.bundle.js');
-    if (isBundle && noWebgl) continue;
+    if (isBundle) continue;
     const jsPath = path.join(APP_DIR, src);
     if (!fs.existsSync(jsPath)) {
       throw new Error(`Missing script: ${src} (${jsPath})`);
     }
-    let code = fs.readFileSync(jsPath, 'utf8');
-    if (isBundle) {
-      bundleJsBytes += Buffer.byteLength(code, 'utf8');
-    } else {
-      code = inlineAssetRefs(code);
-      appJsBytes += Buffer.byteLength(code, 'utf8');
-    }
+    let code = inlineAssetRefs(fs.readFileSync(jsPath, 'utf8'));
+    appJsBytes += Buffer.byteLength(code, 'utf8');
     scriptChunks.push(code.trimEnd());
+  }
+
+  // Lazy 3D bundle wrapper: never auto-executes in 2.5D mode; runs once when __TS_BOOT_3D__() is invoked.
+  const bundlePath = path.join(APP_DIR, 'scene3d', 'terrace.bundle.js');
+  if (noWebgl) {
+    scriptChunks.push('window.__TS_HAS_3D__ = false;\nwindow.__TS_BOOT_3D__ = null;');
+  } else {
+    if (!fs.existsSync(bundlePath)) {
+      throw new Error(`Missing 3D bundle: ${bundlePath}`);
+    }
+    const bundleCode = fs.readFileSync(bundlePath, 'utf8');
+    bundleJsBytes = Buffer.byteLength(bundleCode, 'utf8');
+    const wrappedBundle =
+      'window.__TS_HAS_3D__ = true;\n' +
+      '(function () {\n' +
+      '  var __tsBooted = false;\n' +
+      '  window.__TS_BOOT_3D__ = function () {\n' +
+      '    if (__tsBooted) return true;\n' +
+      '    __tsBooted = true;\n' +
+      bundleCode.trimEnd() + '\n' +
+      '    return true;\n' +
+      '  };\n' +
+      '})();';
+    scriptChunks.push(wrappedBundle);
   }
 
   const combinedScript = '\n' + scriptChunks.join('\n\n;\n') + '\n';
