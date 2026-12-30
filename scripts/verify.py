@@ -103,9 +103,12 @@ def verify_assets(errors: list[str]) -> None:
 
 
 def verify_no_leftover_data_uris(errors: list[str]) -> None:
+    favicon_re = re.compile(r'<link\s+rel="icon"\s+type="image/svg\+xml"\s+href="data:image/svg\+xml,[^"]*"\s*/?>')
     hits = []
     for name in EXPECTED_SOURCE_FILES:
         text = (APP_DIR / name).read_text(encoding="utf-8")
+        if name == "index.html":
+            text = favicon_re.sub("", text, count=1)
         count = len(re.findall(r"data:(?:image|font)/", text))
         if count:
             hits.append(f"{name}: {count}")

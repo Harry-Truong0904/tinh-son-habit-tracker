@@ -418,8 +418,9 @@
 /* Subtle accessible 2.5D / 3D toggle pill */
 .s25-toggle {
   position: absolute;
-  top: 54px;
-  right: 19px;
+  top: 12px;
+  left: 12px;
+  right: auto;
   z-index: 6;
   display: inline-flex;
   align-items: center;
